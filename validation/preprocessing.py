@@ -5,8 +5,14 @@ import emoji
 from bs4 import BeautifulSoup
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
-from nltk.stem import PorterStemmer, WordNetStemmer
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+import pandas as pd
 
+
+nltk.download('punkt')
+nltk.download('punkt_tab')
+nltk.download('stopwords')
+nltk.download('wordnet')
 
 # natural language processing
 def lower_text(text):
@@ -19,7 +25,7 @@ def remove_whitespace(text):
 
 def hltm_tag_remove(text):
     soup = BeautifulSoup(text, "html.parser")
-    text = soup.get_text()
+    text = soup.get_text(separator=" ")
     return text
 
 #url normalization
@@ -65,8 +71,16 @@ def stemming(filtered_tokens):
 def lemmatize(filtered_tokens):
     lemmatizer = WordNetLemmatizer()
     #'v' means lemmatize as verb
-    lemmatized_words = [lemmatizer.lemmatize(word, pos='v') for word in filtered tokens]
+    lemmatized_words = [lemmatizer.lemmatize(word, pos='v') for word in filtered_tokens]
     return lemmatized_words
     
 
-def controlled_normalize
+def controlled_normalize(text):
+    if pd.isna(text):
+        return text
+    text = html_tag_remove(text)
+    text = lower_text(text)
+    text = remove_whitespace(text)
+    text = normalize_url(text)
+
+    return text
