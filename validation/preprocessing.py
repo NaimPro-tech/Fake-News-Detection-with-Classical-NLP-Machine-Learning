@@ -23,7 +23,7 @@ def remove_whitespace(text):
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
-def hltm_tag_remove(text):
+def html_tag_remove(text):
     soup = BeautifulSoup(text, "html.parser")
     text = soup.get_text(separator=" ")
     return text
