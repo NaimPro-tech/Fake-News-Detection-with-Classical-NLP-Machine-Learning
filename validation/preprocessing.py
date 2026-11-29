@@ -84,3 +84,12 @@ def controlled_normalize(text):
     text = normalize_url(text)
 
     return text
+
+def without_parser(text):
+    if pd.isna(text):
+        return text
+    
+    text = lower_text(text)
+    text = remove_whitespace(text)
+    text = normalize_url(text)
+    return text
