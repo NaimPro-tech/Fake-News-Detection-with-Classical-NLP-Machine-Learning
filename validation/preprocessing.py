@@ -93,3 +93,4 @@ def without_parser(text):
     text = remove_whitespace(text)
     text = normalize_url(text)
     return text
+
